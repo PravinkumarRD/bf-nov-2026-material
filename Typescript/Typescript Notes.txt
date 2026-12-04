@@ -1,0 +1,227 @@
+What is Typescript?
+It is a superset of JavaScript/ECMAScript. It is strongly typed language. Introduced by Microsoft. 
+
+1) New Types
+2) Interface Support
+3) Type Annotations and Type Inference
+4) Access Modifiers [Class]
+5) Generics
+6) Meta Programming
+….
+
+It offers compiler - TSC.exe [Typescript Compiler] [Customize this compiler]
+	1) Command line Compiler options
+	2) tsconfig.json [Compiler options]
+		[dev.tsconfig.json/test.tsconfig.json/prod.tsconfig.json]
+
+TSC => Transpliation [Transformation + Compilation]
+
+Typescript Code => TSC.exe => JavaScript [Specified Version of ECMAScript]
+
+Typescript is a developer language
+
+Loops - 
+	1) For Loop
+	2) Array.ForEach [Array but it can't be terminated using break; statement]
+	3) For-In [Objects]
+	4) For-Of [Foreach]
+
+OOP - Object Oriented Programming - 
+
+ES5 - Function-As-A-Class
+ES6 - Class with the class keyword
+	#_variable_name [Private Data Member]
+	variable_name [Public Data Member]
+Notations - 
+
+	1) Simple functions - camelCasing [function salesNetProfit(…){….}]
+	2) Variable Name - camelCasing [var/let helloWord=3232]
+	3) Constants with Primitive types CAPITAL_CASING [var/const PI]
+	4) Constants with objects - CapitalCamelCasing [const HelloWord/Person/Employee]
+	5) Class follows CapitalCamelCasing - [class Employee {...}]
+
+Module System - 
+	1) Common JS Module System
+		module.exports = {
+			....
+		}
+		require("module-js")
+
+	2) AMD - Asynchronous Module Definition Pattern
+
+	3) UMD - Universal Module Definition Pattern
+	
+	4) ESM - ECMAScript Module System
+		import and export
+
+What is JavaScript module?
+	It is a JavaScript file which writes the code using some pattern [CJS, AMD, UMD, ESM, ...]
+
+	How does module work?
+
+	1) Module Resolution - Top-To-Bottom [Main/Entry Point To Last Module]
+	2) Module Loading - Bottom-To-Top [Last Module to Main/Entry Point]
+	3) Module Execution [Only after loading the module]
+
+Modules are always loaded exactly once in an application.
+Modules will have its own scope
+
+
+Exporting the contents from the module - 
+
+	1) Default Export [Only One default export per module]
+	2) Named Export
+		export {one, two, three}
+	3) Re-export
+
+Importing the contents into the module [Custom]
+
+	1) For default export - 
+		import default from './' or '../';
+		import { one, two, tree } from './' or '../';
+		import default, { one, two, tree } from './' or '../';
+
+		
+		import jquery from "jquery"; [Third-party] [node_modules/jquery/dist/jquery.min.js]
+
+		Alias/ * [import all]
+
+			for example - import * as MathObj from './my-math';
+
+
+Namespaces - ECMA - 
+
+	var Banking = Banking || {};
+	
+Typescript - 
+	namespace keyword to create new namespaces
+
+
+Locale - en-US/ mr-IN/ hi-IN/ es-ES/ ja-JP
+
+Assignments - 
+
+1) Never VS Unknown
+2) Type
+3) Intersection Types
+4) Tuple Types
+
+Meta Programming - Metadata
+	Help modify the class, method, property, parameter etc. externally using metadata
+What is metadata?
+It is a function which come in two types - 
+
+	1) Simple Function - 
+		function log(){
+			....
+		}
+	2) Factory Function - 
+
+		function logger(...){
+			...
+			return function(){
+				...
+			}
+		}
+
+function tax(percent:number){
+	logic
+
+	return function(){
+		....
+	}
+}
+
+
+@log() //Decorator Pattern in Typescript
+@logger(new Date())
+class MyClass{
+
+}
+
+class Sales{
+	@tax(18)
+	function profit(){
+		return 'profit without GST';
+	}
+}
+
+class UsaSales{
+	@tax(30)
+	function profit(){
+		return 'profit without US Tax';
+	}
+}
+
+class UkSales{
+	@tax(24)
+	function profit(){
+		return 'profit without UK Tax';
+	}
+}
+Metadata provided by Angular Framework
+
+1) Component - Class
+2) Injectable - Class
+3) Pipe - Class
+4) Directive - Class
+5) Input - Property
+6) Output - Property
+
+
+@Component({
+	selector:'app-root'
+})
+export class AppComponent{
+	@Input() age:number;	
+}
+
+
+
+<app-root [age]="100"></app-root>
+
+In React - 
+
+function AppRoot({age}){
+
+}
+
+<AppRoot age=100/>
+
+Clouser
+
+function parent(no){
+	no=100;
+	no=no/3.14*78;
+
+	return function(){
+		return no=no-100;
+	}
+}
+
+
+const formattedNumber = parent(675);
+
+..
+..
+..
+..
+let value = formattedNumber();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
